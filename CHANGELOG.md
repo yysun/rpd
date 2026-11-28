@@ -8,6 +8,14 @@ owner-directed compatibility exceptions for workflow-contract corrections.
 
 The version of record is the `**Version:**` line at the top of `skills/rpd/SKILL.md`.
 
+## [3.13.1] - 2026-11-28
+
+### Fixed
+
+- Restored phased planning in AP. Numbered phases describe outcomes, and executable checkbox tasks
+  follow dependency order within and across phases. Use one phase when the tasks form a single
+  coherent group. AR reviews phase and task order.
+
 ## [3.13.0] - 2026-11-26
 
 ### Added

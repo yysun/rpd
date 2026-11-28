@@ -7,7 +7,7 @@ description: >
 
 # RPD - Requirements, Planning, and Development Workflow
 
-**Version:** `3.13.0`
+**Version:** `3.13.1`
 **Repository:** https://github.com/yysun/rpd
 
 ## Principles
@@ -132,10 +132,13 @@ facts change. Reuse existing documentation; omit code inventories and change his
   living docs the story supersedes, and the living docs whose rules it changes.
 
 - **AP** — Create/update `.docs/plans/{yyyy}/{mm}/{dd}/plan-{name}.md`; auto-run AR. Standalone AP stops there.
-  Inspect first; keep the plan proportional to the work. Record outcomes, boundaries, consequential
-  decisions, ordered executable checkbox tasks, sufficient validation, and real risks. Tasks name files,
-  behavior, or commands and serve requirements or preserved contracts; leave routine implementation
-  choices to SS. Omit downstream review/delivery bookkeeping. Apply AR's feasibility-probe rule.
+  Inspect first and keep the plan proportional to the work. Record outcomes, boundaries, consequential
+  decisions, sufficient validation, and real risks. In `## Phased Tasks`, group executable checkbox tasks
+  under numbered headings named for each phase's outcome. Order phases and tasks by dependency and
+  call out prerequisites when the reason for the order is unclear. Use a single phase when the tasks
+  form one coherent group. Tasks name files, behavior, or commands and serve requirements or preserved
+  contracts. Leave routine implementation choices to SS. Omit downstream review/delivery bookkeeping.
+  Apply AR's feasibility-probe rule.
   Include tasks updating the living docs whose rules change. Identify one-way changes: data migrations,
   persisted formats older versions cannot read, and breaking removals from a public contract.
   Create `.docs/tests/test-{name}.md` for executable user flows, observable public/external boundaries,
@@ -144,11 +147,12 @@ facts change. Reuse existing documentation; omit code inventories and change his
   implementation requires AR to pass.
 
 - **AR** — Review REQ, AP, and any E2E spec for testability, simplicity, architecture, boundaries,
-  dependencies, edge cases, compatibility/rollback, one-way changes, executable tasks, coverage,
-  constraints, and non-goals. Challenge the REQ and plan rather than audit them: for each part, ask
-  whether it needs to exist; whether project code, the platform or standard library, or an installed
-  dependency already covers it; and whether removing or changing code beats adding it. Cut unnecessary
-  implementation work while preserving safety, data protection, compatibility, and required verification.
+  dependencies, phase and task order, edge cases, compatibility/rollback, one-way changes, executable
+  tasks, coverage, constraints, and non-goals. Challenge the REQ and plan rather than audit them: for
+  each part, ask whether it needs to exist; whether project code, the platform or standard library, or
+  an installed dependency already covers it; and whether removing or changing code beats adding it.
+  Cut unnecessary implementation work while preserving safety, data protection, compatibility, and
+  required verification.
   Review against the agreed outcome. A product or design decision the user stated or approved stays in
   the REQ, plan, and E2E spec unless the user explicitly approves that specific change or removal; AR
   may challenge it by stating what the alternative gains and what the user gives up, and may pass with

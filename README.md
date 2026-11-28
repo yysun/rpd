@@ -5,7 +5,7 @@ An AI agent skill that provides a structured workflow for requirements, planning
 
 RPD gives you 12 workflow commands you can use in conversation to drive a systematic development process.
 
-**Version:** `3.13.0`
+**Version:** `3.13.1`
 
 The installable [skills/rpd/SKILL.md](skills/rpd/SKILL.md) is the normative workflow contract. This
 README explains why RPD exists and how to use it.
@@ -81,11 +81,11 @@ replace CR/TT/ET/VR, or push. CR reviews the whole story from its recorded Git b
 milestone commits and remaining changes. GC finalizes delivery with any work still uncommitted.
 An explicit instruction not to commit overrides SS checkpointing.
 
-`AP` should be proportional to the work. A useful plan records the relevant goal, context, decisions,
-ordered executable checkbox tasks, validation, and real risks. It has no mandatory phase count. Each
-task should name a concrete file, behavior, artifact, or command so `SS` can execute it without
-rediscovering the architecture. AR, CR, VR, DD, GC, staging, and committing are workflow stages or
-delivery actions, not plan tasks.
+`AP` records the relevant goal, context, decisions, validation, and real risks. It groups executable
+checkbox tasks under numbered phase headings, names each phase for its outcome, and orders phases
+and tasks by dependency. One phase is enough when the tasks form one coherent group. Each task
+should name a concrete file, behavior, artifact, or command so `SS` can execute it without
+rediscovering the architecture. Keep AR, CR, VR, DD, GC, staging, and committing out of the task list.
 
 `AR` challenges weak or unclear requirements and plans instead of merely checking completeness. For
 each part it asks whether the part needs to exist, whether existing code, the platform, or an installed

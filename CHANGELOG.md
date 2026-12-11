@@ -8,6 +8,13 @@ owner-directed compatibility exceptions for workflow-contract corrections.
 
 The version of record is the `**Version:**` line at the top of `skills/rpd/SKILL.md`.
 
+## [3.14.0] - 2026-12-11
+
+### Changed
+
+- DD creates `.docs/README.md` when a completed story adds the project's first living doc. DD keeps
+  an existing index current as stories add or supersede living docs or change their status.
+
 ## [3.13.1] - 2026-11-28
 
 ### Fixed

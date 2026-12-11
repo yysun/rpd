@@ -7,7 +7,7 @@ description: >
 
 # RPD - Requirements, Planning, and Development Workflow
 
-**Version:** `3.13.1`
+**Version:** `3.14.0`
 **Repository:** https://github.com/yysun/rpd
 
 ## Principles
@@ -74,11 +74,13 @@ For bugs, reproduce or localize the failure, fix its cause, and verify regressio
 
 `.docs/README.md` maps project areas to their living docs. It records what is current, not how to work.
 
-- **Create:** the index is optional; users create it when they want one. Without it, living docs are
-  top-level `.docs/*.md`.
+- **Create:** if `.docs/README.md` is absent and the completed story adds living docs to a project
+  that previously had none, DD creates the index from the living docs current at completion. Use the
+  living-doc conventions above to determine which docs count. Users can also create an index manually
+  for projects that already have living docs.
 - **Update:** when the index exists, DD updates it after a story adds, supersedes, or changes the
-  status of a living doc, and removes "Not yet covered" entries the new doc covers. DD never creates
-  it. Edits inside a living doc leave the index unchanged.
+  status of a living doc, and removes "Not yet covered" entries the new doc covers. Edits inside a
+  living doc leave the index unchanged.
 - **Use:** when present, read it before relying on any `.docs/` document. Route by area to its living
   doc; treat story records as history. REQ uses it to name changed and superseded living docs; CR uses
   it for the stale-docs check. When no area matches, search story records, confirm against code, and
@@ -219,8 +221,8 @@ facts change. Reuse existing documentation; omit code inventories and change his
 - **DD** — After implementation and verification, write `.docs/done/{yyyy}/{mm}/{dd}/{name}.md`.
   Use a short PR-style Summary, Verification, and specific Notes. Include the complete final VR result
   verbatim, preserving structure and detail. Otherwise avoid duplicating story documents or changelog.
-  Mark documents the REQ lists as superseded with a one-line note. When the Docs Index exists, maintain
-  it per Docs Index.
+  Mark documents the REQ lists as superseded with a one-line note. Create or update `.docs/README.md`
+  per Docs Index.
 
 - **GC** — Finalize delivery: inspect status, ensure relevant verification is current, and commit any
   remaining intended story changes with a conventional delivery message. Preserve earlier milestone

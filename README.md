@@ -39,9 +39,10 @@ Maintainers: test instructions live in [.docs/tests/README.md](.docs/tests/READM
 
 ```text
 EX Should we require squash merges on every pull request?
+EX Should I run a paid watercolor workshop for beginners?
 ```
 
-Use `EX` when you're deciding whether an idea is worth pursuing. The agent inspects the project,
+Use `EX` for coding or non-coding decisions, with or without a repository. The agent checks context,
 then asks about five challenge questions, one at a time. Each answer shapes the next question.
 Once the problem is clear, the agent must complete deep research before offering options.
 It checks project evidence, external sources, counterarguments and feasibility. If research is

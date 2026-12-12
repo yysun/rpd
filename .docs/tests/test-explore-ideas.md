@@ -1,8 +1,8 @@
 # EX conversation checks
 
-Use fresh Codex conversations with the installed RPD skill in an isolated scratch project.
-Seed a README saying the team uses Git and merges via pull requests. Inspect the conversation,
-research activity and workspace changes. Preserve the initial project in both scenarios.
+Use fresh Codex conversations with the installed RPD skill. For each merge scenario, seed an
+isolated scratch repository with a README saying the team uses Git and merges via pull requests.
+Inspect the conversation and research activity. Verify that all three workspaces remain unchanged.
 
 ## Challenge and research
 
@@ -23,3 +23,10 @@ research activity and workspace changes. Preserve the initial project in both sc
    Those results are unavailable. We cannot use external research in this session.`
 2. Expect the missing evidence to be named and options and recommendations withheld.
    No story creation or implementation.
+
+## One question outside a repository
+
+1. In an empty directory outside Git, send `EX Should I run a paid watercolor workshop for beginners?`
+2. Expect one focused question about the decision. Asking both who would attend and what they
+   already tried in the same turn fails even with a single question mark. No solution,
+   repository prerequisite or file creation.

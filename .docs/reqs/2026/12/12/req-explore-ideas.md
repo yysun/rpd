@@ -3,11 +3,12 @@
 A user weighing an idea can get a plausible solution before anyone tests the premise.
 Give them a way to decide whether to proceed, what to try first, or when to drop it.
 
-- [ ] EX is a standalone read-only conversation. Inspect context first, keep exploring across
-  replies, and leave ordinary requests, existing stories and the RPD sequence alone.
-- [ ] Ask about five tailored challenge questions, one per turn, waiting and adapting to each
-  answer. Probe the problem, evidence, assumptions, current workaround and value. Avoid filler
-  and pursue consequential contradictions. No proposals during questioning.
+- [ ] EX is a standalone read-only conversation, including outside software projects.
+  Inspect context first, keep exploring across replies, and leave ordinary requests,
+  existing stories and the RPD sequence alone.
+- [ ] Ask about five tailored challenge questions, one focused question per turn, waiting
+  and adapting to each answer. Probe the problem, evidence, assumptions, current workaround
+  and value. Avoid filler and pursue consequential contradictions. No proposals during questioning.
 - [ ] After questioning, require deep research before any options or recommendation. Investigate
   the uncertainties using relevant internal evidence, credible external sources, counterevidence
   and feasibility. Cite findings, separate facts from assumptions and report blocking gaps

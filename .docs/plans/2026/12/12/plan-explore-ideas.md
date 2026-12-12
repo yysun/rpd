@@ -19,11 +19,22 @@ no migration.
 
 ### 2. Verify the conversation
 
+- [x] Clarify the single-question rule in the skill and give a non-coding example in README.md.
+      The workshop trial combined audience and past behavior in one turn. Check that each
+      question asks for one answer, including outside a repository.
 - [ ] Run the story scenarios in isolated Codex conversations and check for unintended writes.
 
 ## Validation
 
 No ordinary unit or integration suite for this Markdown skill. Run Tier 0 separately.
-Use ET for the two conversation paths, using the installed skill and the existing Codex
+Use ET for the three conversation paths, using the installed skill and the existing Codex
 subscription. Review the explicit REQ handoff, follow-up behavior and unchanged routing
 against the contract. No general Tier 2 fixture runs.
+
+## Progress
+
+SS milestone `69aae71` passed Tier 0, symlink and whitespace checks. Conversation checks pending.
+
+The initial Codex CLI merge trial reached four separate questions before a service rate
+limit interrupted it. Repeat the scenarios with the installed skill in isolated Codex
+review sessions, including the workshop regression. No change to the research gate.

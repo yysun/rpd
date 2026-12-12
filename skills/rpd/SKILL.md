@@ -2,7 +2,8 @@
 name: rpd
 description: >
   Run or explain the RPD development workflow. Use for ordinary repository work and command-like
-  invocations of EX (explore an idea), RPD, REQ, AP, AR, SS, TT, ET, CR, VR, DD, GC, or !!.
+  invocations of EX (explore any idea, including non-coding decisions), RPD, REQ, AP, AR,
+  SS, TT, ET, CR, VR, DD, GC, or !!.
 ---
 
 # RPD - Requirements, Planning, and Development Workflow
@@ -129,19 +130,22 @@ facts change. Reuse existing documentation; omit code inventories and change his
 
 ## Commands
 
-- **EX** — Explore an idea in conversation. Inspect the relevant context first. Stay read-only
+- **EX** — Explore an idea in conversation. Start from relevant context, with or without a
+  repository. For non-coding ideas, use the user's situation and evidence. Stay read-only
   across follow-ups until the user changes intent. Create no files or stories and leave the
   current story unchanged.
-  1. Ask about five challenge questions, **one per turn**. Wait for each reply and build the
-     next question on it. Probe who struggles, how they cope, evidence of the problem, the
-     riskiest assumption and what outcome would justify the cost. Challenge weak answers.
+  1. Ask about five challenge questions, **one per turn**. Ask for one answer only. Never
+     bundle separate asks into one sentence. Wait for each reply and build on it.
+     Probe who struggles, how they cope, evidence of the problem, the riskiest assumption
+     and what outcome would justify the cost. Challenge weak answers.
      Stop early when the important uncertainties are clear or follow a consequential contradiction
      further. Withhold solutions, including options disguised as questions.
   2. After questioning, **complete deep research before presenting any options or recommendation**.
-     Investigate the uncertainties the answers exposed. Check relevant project history, code and
-     docs against credible external sources and comparable approaches. Seek contrary evidence and
-     check feasibility, costs and constraints. Cite the evidence and distinguish facts, assumptions
-     and gaps. If required research is blocked, explain what is missing and withhold options and
+     Investigate the uncertainties the answers exposed. Check available evidence (including
+     project history, code and docs where relevant) against credible external sources and
+     comparable approaches. Seek contrary evidence and check feasibility, costs and constraints.
+     Cite the evidence and distinguish facts, assumptions and gaps.
+     If required research is blocked, explain what is missing and withhold options and
      recommendations until it can be completed.
   3. Compare 2–4 distinct approaches when warranted, including simplifying or doing nothing
      where credible. Explain what each solves and leaves open, tradeoffs, evidence and likely

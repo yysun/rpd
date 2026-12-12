@@ -3,9 +3,9 @@
 An AI agent skill that provides a structured workflow for requirements, planning, architecture review, implementation, verification, review, documentation, E2E execution, and commit. Works with Claude Code, Cursor, Copilot, Codex, Windsurf, Cline, Aider, and other AI coding tools.
 ![Diagram of RPD routing a request by risk: a direct path that implements, tests, and stops after code review, and a planned path that runs REQ, AP, AR, SS with code review, TT, ET, VR, and DD; below them the full RPD sequence through GC, and the `!!` restart path that stops at DD without GC.](rpd-loop.png)
 
-RPD gives you 12 workflow commands you can use in conversation to drive a systematic development process.
+RPD gives you 13 workflow commands you can use in conversation.
 
-**Version:** `3.14.0`
+**Version:** `3.15.0`
 
 The installable [skills/rpd/SKILL.md](skills/rpd/SKILL.md) is the normative workflow contract. This
 README explains why RPD exists and how to use it.
@@ -34,6 +34,23 @@ This repository uses RPD on itself: its requirements, plans, and maintainer chec
 Maintainers: test instructions live in [.docs/tests/README.md](.docs/tests/README.md).
 
 ## Workflow
+
+### Explore an idea with `EX` (optional)
+
+```text
+EX Should we require squash merges on every pull request?
+```
+
+Use `EX` when you're deciding whether an idea is worth pursuing. The agent inspects the project,
+then asks about five challenge questions, one at a time. Each answer shapes the next question.
+Once the problem is clear, the agent must complete deep research before offering options.
+It checks project evidence, external sources, counterarguments and feasibility. If research is
+blocked, it tells you what's missing and holds back proposals.
+
+Expect a cited comparison, a recommendation, the strongest objection and a small test that could
+change the decision. You can keep exploring or drop the idea. EX makes no edits and runs outside
+the RPD sequence. Ask for `REQ` to record the decisions, constraints and open questions you want
+to carry forward.
 
 ### 1. Recommended: Full RPD workflow
 
@@ -151,6 +168,7 @@ The **current story** — what `!!`, `VR`, and mid-sequence `RPD` operate on —
 
 | Command | Purpose |
 |---------|----------|
+| `EX` | Explore an idea through individual challenge questions and deep research before comparing options |
 | `REQ` | Document requirements |
 | `AP` | Create architecture plan and needed E2E specs; then trigger the required AR gate |
 | `AR` | Review architecture and fix blocking requirement, plan, or E2E spec flaws before implementation |

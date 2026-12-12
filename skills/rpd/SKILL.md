@@ -2,12 +2,12 @@
 name: rpd
 description: >
   Run or explain the RPD development workflow. Use for ordinary repository work and command-like
-  invocations of RPD, REQ, AP, AR, SS, TT, ET, CR, VR, DD, GC, or !!.
+  invocations of EX (explore an idea), RPD, REQ, AP, AR, SS, TT, ET, CR, VR, DD, GC, or !!.
 ---
 
 # RPD - Requirements, Planning, and Development Workflow
 
-**Version:** `3.14.0`
+**Version:** `3.15.0`
 **Repository:** https://github.com/yysun/rpd
 
 ## Principles
@@ -42,6 +42,7 @@ consequential behavior/design/verification decision. Clear, localized, reversibl
 verification is low risk. File count, diff size, model identity, or touching a protected surface alone
 does not escalate risk.
 
+- **EX:** explore only, even for an imperative prompt. Never prepend EX to another workflow.
 - **Low risk:** implement, verify affected behavior, run CR, then stop without story artifacts.
 - **Non-low risk:** `REQ → AP → AR* → SS(+CR*) → TT → ET? → VR* → DD`; stop before GC.
 - **Explicit RPD:** the only unconditional full-process trigger; continue through GC.
@@ -127,6 +128,29 @@ facts change. Reuse existing documentation; omit code inventories and change his
   `STAGE review round: <n>; reviewer: <new|reused|not applicable>`
 
 ## Commands
+
+- **EX** — Explore an idea in conversation. Inspect the relevant context first. Stay read-only
+  across follow-ups until the user changes intent. Create no files or stories and leave the
+  current story unchanged.
+  1. Ask about five challenge questions, **one per turn**. Wait for each reply and build the
+     next question on it. Probe who struggles, how they cope, evidence of the problem, the
+     riskiest assumption and what outcome would justify the cost. Challenge weak answers.
+     Stop early when the important uncertainties are clear or follow a consequential contradiction
+     further. Withhold solutions, including options disguised as questions.
+  2. After questioning, **complete deep research before presenting any options or recommendation**.
+     Investigate the uncertainties the answers exposed. Check relevant project history, code and
+     docs against credible external sources and comparable approaches. Seek contrary evidence and
+     check feasibility, costs and constraints. Cite the evidence and distinguish facts, assumptions
+     and gaps. If required research is blocked, explain what is missing and withhold options and
+     recommendations until it can be completed.
+  3. Compare 2–4 distinct approaches when warranted, including simplifying or doing nothing
+     where credible. Explain what each solves and leaves open, tradeoffs, evidence and likely
+     failure modes. Recommend a direction, give the strongest case against it, what would change
+     the decision, the smallest test with a decision threshold and what to exclude.
+
+  Keep discussing as needed. Research new uncertainties before offering revised options. Let the
+  user decide whether to proceed. Only on request, carry agreed decisions, constraints and open
+  questions into REQ, leaving discarded ideas behind.
 
 - **REQ** — Create/update `.docs/reqs/{yyyy}/{mm}/{dd}/req-{name}.md`, then stop.
   Record the problem, outcome, verifiable checkbox acceptance criteria, constraints, non-goals, and blocking

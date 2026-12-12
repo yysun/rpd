@@ -8,6 +8,14 @@ owner-directed compatibility exceptions for workflow-contract corrections.
 
 The version of record is the `**Version:**` line at the top of `skills/rpd/SKILL.md`.
 
+## [3.15.0] - 2026-12-12
+
+### Added
+
+- `EX` explores an idea in a read-only conversation. It asks about five adaptive challenge
+  questions one at a time, then requires deep research before offering options or a
+  recommendation. Starting a story remains a separate decision.
+
 ## [3.14.0] - 2026-12-11
 
 ### Changed

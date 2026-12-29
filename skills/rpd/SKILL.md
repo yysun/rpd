@@ -16,8 +16,10 @@ description: >
 - Explicit user instructions override this skill. If a skill rule causes a pause, permission request,
   unfinished work, or departure from user intent, link its SKILL.md, quote the rule, and explain its
   application, distinguishing requirements from interpretation.
-- Continue authorized work to its endpoint; resolve routine choices from context. Ask only for a
-  blocking decision or missing authority.
+- Continue authorized work to its endpoint. Resolve routine choices and respect settled decisions.
+  Ask only for missing authority or when progress depends on the user's choice about a material
+  trade-off in behavior, scope, cost, compatibility, or acceptable evidence. Ask one focused
+  question with a recommendation and the trade-off.
 - Report actual work and evidence limits: versions, environments, verification levels, and pending
   runtime conditions. Establish feasibility before promising outcomes; declarations and local checks
   alone do not prove overall behavior.
@@ -169,6 +171,7 @@ facts change. Reuse existing documentation; omit code inventories and change his
   limits. Stop without edits or artifacts unless explicitly requested.
 
 - **REQ** — Create/update `.docs/reqs/{yyyy}/{mm}/{dd}/req-{name}.md`, then stop.
+  What can be left out without sacrificing the user's goal or agreed commitments?
   Record the problem, outcome, verifiable checkbox acceptance criteria, constraints, non-goals, and blocking
   questions; specify outcomes rather than implementation steps. Name earlier requirements, plans, or
   living docs the story supersedes, and the living docs whose rules it changes.
@@ -193,13 +196,14 @@ facts change. Reuse existing documentation; omit code inventories and change his
 
 - **AR** — Review REQ, AP, and any E2E spec for testability, simplicity, architecture, boundaries,
   dependencies, phase and task order, edge cases, compatibility/rollback, one-way changes, executable
-  tasks, coverage, constraints, and non-goals. Challenge the REQ and plan rather than audit them: for
-  each part, ask whether it needs to exist; whether project code, the platform or standard library, or
+  tasks, coverage, constraints, and non-goals. Challenge the REQ and plan rather than audit them: ask
+  what the user would lose if each part were removed; whether project code, the platform or standard library, or
   an installed dependency already covers it; and whether removing or changing code beats adding it.
   Cut unnecessary implementation work while preserving safety, data protection, compatibility, and
   required verification.
   Independently use SC's questions to find a plausible sequence where every criterion passes
-  but the user's task fails. Challenge defaults, interactions, and gaps in planned checks.
+  but the user's task fails. Challenge defaults and interactions. Would the planned
+  checks catch that failure?
   Raise concrete gaps under the Review Contract without expanding scope or adding a separate report.
   Review against the agreed outcome. A product or design decision the user stated or approved stays in
   the REQ, plan, and E2E spec unless the user explicitly approves that specific change or removal; AR
@@ -255,7 +259,8 @@ facts change. Reuse existing documentation; omit code inventories and change his
   and review state without adding goals or preferred designs. Reuse valid review and test evidence;
   investigate gaps or contradictions rather than repeating completed verification. Record
   complete/incomplete/blocked with concrete evidence; update REQ checkboxes and uncheck stale claims.
-  Do not relax criteria to pass. Tests alone do not prove completion.
+  Do not relax criteria to pass. Could the observed results still occur if the promised behavior
+  failed? Mark unsupported claims incomplete.
   Pass only with every criterion evidenced and every AP task complete; DD is not a prerequisite.
   Report `VR passed: all acceptance criteria complete` or `VR incomplete: <missing work>`.
   When incomplete, update story artifacts, run `SS → CR* → TT → ET?`, and rerun VR.

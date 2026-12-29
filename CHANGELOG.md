@@ -20,6 +20,10 @@ The version of record is the `**Version:**` line at the top of `skills/rpd/SKILL
 
 - `REQ`, `AP`, and `AR` reuse SC’s questions to identify expected behavior, plan checks,
   and challenge coverage without adding a stage or document.
+- `REQ` and `AR` challenge unnecessary scope. `AR` checks whether planned tests would catch
+  realistic failures. `VR` marks claims incomplete when the evidence cannot establish them.
+- RPD resolves routine choices independently. When a consequential decision needs user input,
+  it asks one focused question with a recommendation and the trade-off.
 
 ## [3.15.0] - 2026-12-12
 

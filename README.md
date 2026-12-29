@@ -2,7 +2,7 @@
 
 An AI agent skill that provides a structured workflow for requirements, planning, architecture review, implementation, verification, review, documentation, E2E execution, and commit. Works with Claude Code, Cursor, Copilot, Codex, Windsurf, Cline, Aider, and other AI coding tools.
 
-![Direct needs no command. The coding agent uses its native capabilities to implement, test and review low-risk changes. Full (RPD) runs REQ → AP → AR → SS → CR → TT → optional ET → VR → DD → GC. The top arrows return AR → AP for plan revisions and CR → SS for code fixes. The bottom “Fix and verify” arrow returns VR → SS for implementation gaps. Steer (!!) requires an existing RPD story, however it started. It updates the story, restarts at AR and stops after DD. Standalone tools EX and SA explore ideas and find missed scenarios. Reuse valid test results. ET requires a matching spec.](rpd-loop.png)
+![Direct needs no command. The coding agent uses its native capabilities to implement, test and review low-risk changes. Full (RPD) runs REQ → AP → AR → SS → CR → TT → optional ET → VR → DD → GC. AR returns to REQ for requirements or AP for plans and E2E specs. CR returns to SS for code fixes. The bottom “Fix and verify” arrow returns VR → SS for implementation gaps. Steer (!!) requires an existing RPD story, however it started. It updates the story, restarts at AR and stops after DD. Standalone tools EX and SA explore ideas and find missed scenarios. Reuse valid test results. ET requires a matching spec.](rpd-loop.png)
 
 RPD gives you [14 workflow commands](#commands-reference) you can use in conversation.
 
@@ -71,7 +71,11 @@ RPD Implement JWT authentication
 
 Sequence: `REQ → AP → AR* → SS(+CR*) → TT → ET? → VR* → DD → GC`
 
-`*` means the review or completion stage loops until no major issues remain. `?` means the stage runs only when the current story has a matching E2E test spec. `AP` creates or updates the E2E spec when the story needs one. `RPD` must not enter `SS` until `AR` has reviewed REQ, AP, and any E2E spec, fixed blocking doc/spec flaws in place, and explicitly reported an AR pass.
+`*` means the review or completion stage loops until no major issues remain. `?` means the stage runs only when the current story has a matching E2E test spec.
+
+`AP` creates or updates the E2E spec when needed. Blocking findings in `AR` return to `REQ` for
+requirements or `AP` for plans and E2E specs. `SS` requires an explicit `AR` pass. In planned work,
+`CR` returns implementation fixes to `SS` for correction and verification before review repeats.
 
 Create E2E specs for executable user flows, observable public or external boundaries, and
 regression-prone critical paths. Skip them for pure internals without such a surface unless requested.

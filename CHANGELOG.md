@@ -22,6 +22,8 @@ The version of record is the `**Version:**` line at the top of `skills/rpd/SKILL
   and challenge coverage without adding a stage or document.
 - `REQ` and `AR` challenge unnecessary scope. `AR` checks whether planned tests would catch
   realistic failures. `VR` marks claims incomplete when the evidence cannot establish them.
+- `AR` returns blocking findings to `REQ` or `AP`. In planned workflows, `CR` returns implementation
+  fixes to `SS`. Corrections retain the stage’s safeguards and reuse unaffected work and evidence.
 - RPD resolves routine choices independently. When a consequential decision needs user input,
   it asks one focused question with a recommendation and the trade-off.
 - Low-risk fixes can use focused E2E tests without a story spec.

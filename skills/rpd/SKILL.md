@@ -23,6 +23,8 @@ description: >
 - Report actual work and evidence limits: versions, environments, verification levels, and pending
   runtime conditions. Establish feasibility before promising outcomes; declarations and local checks
   alone do not prove overall behavior.
+- Return corrections to the stage responsible for the affected work. Apply its safeguards and
+  revisit only the decisions, work, and evidence the finding invalidates.
 - Follow project test selection and required gates. Use the smallest set of checks that covers
   affected behavior and contracts. Reuse valid results across stages. A stage change, review round,
   or commit alone never warrants a rerun. Expand coverage only for gaps, concrete risks, uncertain
@@ -226,7 +228,8 @@ facts change. Reuse existing documentation; omit code inventories and change his
   verification commands. Required runtime feasibility becomes a bounded first SS probe with decision
   criteria, not a full suite or E2E. Failed probes or material architecture changes stop dependent work,
   update story artifacts, and return to AR.
-  Fix blocking document flaws and rerun; no source edits.
+  For blocking flaws, return to REQ for requirements and AP for plans or E2E specs as needed.
+  Revise affected documents in place, then rerun AR. No source edits.
   Report `AR passed: no blocking architecture flaws`, `AR fixed: <summary>; rerun result passed`, or
   `AR blocked: <reason>`. A block stops implementation.
 
@@ -262,6 +265,8 @@ facts change. Reuse existing documentation; omit code inventories and change his
   maintainability, security, migrations, compatibility, coverage, and stale docs, including living docs
   that contradict the change. Block deleted or rewritten tests whose guarantees have no passing
   replacement unless the intended behavior change comes from the user's request or approval.
+  In planned workflows, return blocking implementation fixes to SS. Apply SS safeguards, verify
+  the fix, and rerun CR. Direct and standalone CR fix and verify in place before repeating CR.
   Report `CR passed: no major findings`, `CR fixed: <summary>; rerun result passed`, or
   `CR blocked: <reason>`.
 

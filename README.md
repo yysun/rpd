@@ -177,8 +177,8 @@ It ignores checkbox-only edits and asks when multiple stories remain plausible.
 | `AP` | Create architecture plan and needed E2E specs; then trigger the required AR gate |
 | `AR` | Review architecture and fix blocking requirement, plan, or E2E spec flaws before implementation |
 | `SS` | Implement the plan and save local milestone commits |
-| `TT` | Run unit and integration tests and fix failures |
-| `ET` | Run E2E tests and fix failures |
+| `TT` | Complete outstanding unit and integration checks and fix failures |
+| `ET` | Reuse equivalent E2E results, run remaining scenarios and fix failures |
 | `CR` | Review code and fix blocking findings, even when invoked alone. For a read-only review, ask in plain language. |
 | `VR` | Verify each requirement. Rework implementation gaps. If evidence is unavailable, report the gap and resume verification when possible. |
 | `DD` | Document completed work and preserve the complete final VR result |
@@ -199,6 +199,7 @@ later contributor can see what was actually established.
 
 Reviews follow the story base and relevant inputs rather than freezing the entire repository.
 Unrelated work and commits preserving reviewed inputs and scope leave existing conclusions valid.
+Follow project test selection and required gates. Reuse valid results across stages and review rounds.
 After a fix, including during ET, rerun affected checks and widen coverage if the impact is unclear.
 Material input changes need affected-area reassessment. Expanded scope, protected-boundary changes,
 uncertain reach, or a different reviewer require full review. Reviewers remain read-only.

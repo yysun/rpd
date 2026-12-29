@@ -23,6 +23,10 @@ description: >
 - Report actual work and evidence limits: versions, environments, verification levels, and pending
   runtime conditions. Establish feasibility before promising outcomes; declarations and local checks
   alone do not prove overall behavior.
+- Follow project test selection and required gates. Use the smallest set of checks that covers
+  affected behavior and contracts. Reuse valid results across stages. A stage change, review round,
+  or commit alone never warrants a rerun. Expand coverage only for gaps, concrete risks, uncertain
+  impact, or explicit requirements.
 - Understand the cause and constraints; make the smallest sufficient change that meets current
   requirements and preserves unaffected contracts. Keep unrelated refactors and speculative
   abstractions, flags, fallbacks, compatibility layers, and artifacts out of scope.
@@ -74,8 +78,8 @@ For bugs, reproduce or localize the failure, fix its cause, and verify regressio
   belong to TT and story E2E scenarios to ET. Low-risk work may run existing focused tests at any
   level, including E2E, without a story spec. RPD maintainer scenarios run only when explicitly
   planned and never substitute for the current story's TT/ET.
-- After material changes, including fixes during ET, rerun checks whose results may no longer hold.
-  Reuse unaffected results and broaden coverage when the impact is unclear.
+- In TT and ET, stop at the first failure when possible. Fix the cause without weakening tests.
+  After material changes, including fixes during ET, rerun invalidated checks and finish any remaining tests.
 - Commits include only intended story changes and preserve unrelated staged/unstaged work. They do
   not authorize automatic push or history rewriting.
 
@@ -246,8 +250,8 @@ facts change. Reuse existing documentation; omit code inventories and change his
   requirements, or plan trigger CR under the Review Contract. Task boundaries,
   commits, test execution without edits, and checkbox updates alone trigger neither checks nor CR.
 
-- **TT** — Run every applicable unit/integration suite; report absent suites. Stop at the first failure
-  when possible, fix the cause without weakening tests, rerun affected tests, then finish the suites.
+- **TT** — Use project-selected tests and valid prior results to cover affected behavior. Run only
+  outstanding unit and integration checks. Report missing suites or coverage gaps.
 
 - **CR** — Review the story's entire change since its Git base: all story commits plus remaining
   staged, unstaged, and untracked changes. Recover a missing base from story/history before reviewing
@@ -271,9 +275,9 @@ facts change. Reuse existing documentation; omit code inventories and change his
   For evidence gaps, run missing checks. If required evidence is unavailable, report what blocks
   verification, keep the claim incomplete, and resume verification when possible.
 
-- **ET** — Execute the named E2E file or current story's matching spec. If absent, ask for its path;
-  do not create one. Stop at the first failure when possible, record expected/observed behavior,
-  fix its cause, and rerun until the targeted scenarios pass.
+- **ET** — Use the named E2E file or the current story's matching spec. If absent, ask for its path
+  without creating one. Reuse passes under equivalent conditions and run the remaining scenarios.
+  Record expected and observed behavior for failures.
 
 - **DD** — After implementation and verification, write `.docs/done/{yyyy}/{mm}/{dd}/{name}.md`.
   Use a short PR-style Summary, Verification, and specific Notes. Include the complete final VR result

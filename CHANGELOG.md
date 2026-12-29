@@ -24,8 +24,9 @@ The version of record is the `**Version:**` line at the top of `skills/rpd/SKILL
   realistic failures. `VR` marks claims incomplete when the evidence cannot establish them.
 - RPD resolves routine choices independently. When a consequential decision needs user input,
   it asks one focused question with a recommendation and the trade-off.
-- Low-risk fixes can use focused E2E tests without a story spec. RPD reruns checks invalidated
-  by later fixes, including fixes during `ET`.
+- Low-risk fixes can use focused E2E tests without a story spec.
+- `TT` and `ET` reuse valid results across stages and run only outstanding checks, including
+  those invalidated by later fixes. Project test selection and required gates still apply.
 - `VR` resumes verification when missing evidence becomes available. Only implementation gaps
   send work back to `SS`.
 - Story selection checks the task and workspace before using REQ recency and asks when ambiguous.

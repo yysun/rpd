@@ -56,7 +56,9 @@ does not escalate risk.
 - **Explicit RPD:** the only unconditional full-process trigger; continue through GC.
 - Standalone commands stop at their documented endpoint. `!!` restarts through DD without GC.
 
-Stopping before GC can include SS milestone commits; GC is final delivery, not the first commit.
+On routes that include DD, finish all actionable work and run DD for the identified story before
+ending, even if work is blocked or verification is pending. DD alone never grants acceptance or
+authorizes GC. Stopping before GC can include SS milestone commits.
 
 For bugs, reproduce or localize the failure, fix its cause, and verify regression coverage.
 
@@ -87,11 +89,11 @@ For bugs, reproduce or localize the failure, fix its cause, and verify regressio
 
 `.docs/README.md` maps project areas to their living docs. It records what is current, not how to work.
 
-- **Create:** if `.docs/README.md` is absent and the completed story adds living docs to a project
+- **Create:** if `.docs/README.md` is absent and the completed work adds living docs to a project
   that previously had none, DD creates the index from the living docs current at completion. Use the
   living-doc conventions above to determine which docs count. Users can also create an index manually
   for projects that already have living docs.
-- **Update:** when the index exists, DD updates it after a story adds, supersedes, or changes the
+- **Update:** when the index exists, DD updates it when work adds, supersedes, or changes the
   status of a living doc, and removes "Not yet covered" entries the new doc covers. Edits inside a
   living doc leave the index unchanged.
 - **Use:** when present, read it before relying on any `.docs/` document. Route by area to its living
@@ -279,11 +281,18 @@ facts change. Reuse existing documentation; omit code inventories and change his
   without creating one. Reuse passes under equivalent conditions and run the remaining scenarios.
   Record expected and observed behavior for failures.
 
-- **DD** — After implementation and verification, write `.docs/done/{yyyy}/{mm}/{dd}/{name}.md`.
-  Use a short PR-style Summary, Verification, and specific Notes. Include the complete final VR result
-  verbatim, preserving structure and detail. Otherwise avoid duplicating story documents or changelog.
-  Mark documents the REQ lists as superseded with a one-line note. Create or update `.docs/README.md`
-  per Docs Index.
+- **DD** — Write `.docs/done/{yyyy}/{mm}/{dd}/{name}.md`. Update the same record when work resumes.
+  Use a short PR-style Summary, Verification, and specific Notes. Avoid duplicating other docs or
+  the changelog. Maintain `.docs/README.md` per Docs Index.
+  - **Planned work:** Include the complete current VR result verbatim or state that VR has not run
+    for these changes. A VR pass is required to report completion and mark documents listed in
+    REQ as superseded with a one-line note.
+  - **Blocked work or pending verification:** State the limitation up front. Record completed work,
+    blockers, outstanding criteria or evidence, and how to resume. Keep unmet criteria open.
+  - **Completed Direct work:** Run DD only on request. Derive scope and name from the request,
+    session, and relevant Git changes. Ask only if scope is ambiguous. Record the outcome, decisions,
+    actual checks, results, and limitations. Update affected living docs. Do not create a story,
+    reconstruct REQ, AP, or E2E artifacts, run VR, or claim a VR pass.
 
 - **GC** — Finalize delivery: inspect status, ensure relevant verification is current, and commit any
   remaining intended story changes with a conventional delivery message. Preserve earlier milestone
@@ -298,7 +307,6 @@ facts change. Reuse existing documentation; omit code inventories and change his
   Once VR passes, complete DD and then GC before reporting the story complete. Report the final local
   delivery commit hash or, if GC finds nothing left to commit, the existing story commit hashes.
   Treat SS milestone commits as progress and continue through the remaining stages.
-  If a blocker or missing authorization prevents a step, finish all remaining in-scope work that can
-  proceed independently before ending the run. Report the blocked stage or acceptance criteria, what
-  prevents progress, and what is needed to resume. Mid-sequence entry skips only fresh matching
-  artifacts and gates passed after their latest material update.
+  If blocked or missing authorization, finish independent work, run DD for the identified story,
+  and report the blocked stage or criteria, cause, and how to resume. Mid-sequence entry skips only
+  fresh matching artifacts and gates passed after their latest material update.

@@ -131,6 +131,10 @@ You do not need a workflow command for every request:
 - Explicit commands select their named stage; the installable skill defines the exact authorization
   and risk rules.
 
+After a Direct fix, ask for `DD` to save a completion note and update affected living docs.
+For example, `DD Document the reconnect fix` records the outcome, decisions, checks and limits
+without creating a story or running VR.
+
 ### 4. Correct and restart the current story: `!!`
 
 Use `!!` when a requirement changes after a story already exists:
@@ -162,7 +166,7 @@ the same blockers, destructive actions, external writes, and unapproved one-way 
 
 REQ, AP, and DD keep the date from when the doc was first created; later updates modify the existing doc in place. E2E test specs are created during AP when needed, then reused by ET.
 
-DD creates `.docs/README.md` when a completed story adds the project's first living doc. The index maps each project area to its current living doc. DD updates it as stories add or supersede living docs or change their status. Projects that already have living docs can create the index manually. The skill's Docs Index section defines its shape.
+DD creates `.docs/README.md` when completed work adds the project's first living doc. The index maps each project area to its current living doc. DD updates it when living docs are added, superseded or change status. Projects that already have living docs can create the index manually. The skill's Docs Index section defines its shape.
 
 For `!!`, `VR`, and mid-sequence `RPD`, the **current story** is the one you name or the one active
 in this session. RPD uses the latest substantive REQ change only if it fits the task and workspace.
@@ -182,7 +186,7 @@ It ignores checkbox-only edits and asks when multiple stories remain plausible.
 | `ET` | Reuse equivalent E2E results, run remaining scenarios and fix failures |
 | `CR` | Review code and fix blocking findings, even when invoked alone. For a read-only review, ask in plain language. |
 | `VR` | Verify each requirement. Rework implementation gaps. If evidence is unavailable, report the gap and resume verification when possible. |
-| `DD` | Document completed work and preserve the complete final VR result |
+| `DD` | Record planned work, including blockers and pending verification, or completed Direct work on request |
 | `GC` | Finalize delivery and commit remaining story changes |
 | `!!` | Reconcile the current story, restart through verified DD, and stop before GC |
 | `RPD` | Full end-to-end flow with AR, CR, and VR loops |
@@ -195,8 +199,11 @@ not need a running change log in the header; Git records that history.
 
 Review independence and reviewer reuse keep implementation assumptions from carrying unchecked into
 review. Results expose risk, review round, reviewer reuse, material findings, and a clear verdict.
-Acceptance verification ties completion to evidence; DD preserves the final VR result verbatim so a
-later contributor can see what was actually established.
+
+Workflows that include `DD` also document blocked stories. The same note records completed work,
+the current `VR` result (or that it hasn't run), missing evidence and how to resume. Update it in
+place when work continues. A blocked note leaves acceptance criteria open and does not authorize
+delivery.
 
 Reviews follow the story base and relevant inputs rather than freezing the entire repository.
 Unrelated work and commits preserving reviewed inputs and scope leave existing conclusions valid.

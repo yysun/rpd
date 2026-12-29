@@ -29,6 +29,9 @@ The version of record is the `**Version:**` line at the top of `skills/rpd/SKILL
   those invalidated by later fixes. Project test selection and required gates still apply.
 - `VR` resumes verification when missing evidence becomes available. Only implementation gaps
   send work back to `SS`.
+- `DD` records blockers, pending verification and how to resume in the same story note.
+  Acceptance and delivery rules stay unchanged. Completed Direct work can use `DD` on request
+  without creating a story or running `VR`.
 - Story selection checks the task and workspace before using REQ recency and asks when ambiguous.
   The README clarifies that standalone `CR` can edit code to fix blocking findings.
 

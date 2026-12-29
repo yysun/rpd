@@ -8,6 +8,19 @@ owner-directed compatibility exceptions for workflow-contract corrections.
 
 The version of record is the `**Version:**` line at the top of `skills/rpd/SKILL.md`.
 
+## [3.16.0] - 2026-12-29
+
+### Added
+
+- `SC` reviews existing features, changes, or reported incidents for missed scenarios.
+  It runs independently of the full workflow, defaults to read-only, and uses an
+  independent reviewer for non-low-risk work when available.
+
+### Changed
+
+- `REQ`, `AP`, and `AR` reuse SC’s questions to identify expected behavior, plan checks,
+  and challenge coverage without adding a stage or document.
+
 ## [3.15.0] - 2026-12-12
 
 ### Added

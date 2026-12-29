@@ -5,7 +5,7 @@ An AI agent skill that provides a structured workflow for requirements, planning
 
 RPD gives you 13 workflow commands you can use in conversation.
 
-**Version:** `3.15.0`
+**Version:** `3.16.0`
 
 The installable [skills/rpd/SKILL.md](skills/rpd/SKILL.md) is the normative workflow contract. This
 README explains why RPD exists and how to use it.
@@ -170,6 +170,7 @@ The **current story** — what `!!`, `VR`, and mid-sequence `RPD` operate on —
 | Command | Purpose |
 |---------|----------|
 | `EX` | Explore an idea through individual challenge questions and deep research before comparing options |
+| `SC` | Review a feature or incident for missed scenarios, e.g. `SC iPhone auto-connection`. Standalone and read-only by default. No story required. |
 | `REQ` | Document requirements |
 | `AP` | Create architecture plan and needed E2E specs; then trigger the required AR gate |
 | `AR` | Review architecture and fix blocking requirement, plan, or E2E spec flaws before implementation |

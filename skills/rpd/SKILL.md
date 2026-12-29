@@ -2,13 +2,13 @@
 name: rpd
 description: >
   Run or explain the RPD development workflow. Use for ordinary repository work and command-like
-  invocations of EX (explore any idea, including non-coding decisions), RPD, REQ, AP, AR,
+  invocations of EX (explore any idea, including non-coding decisions), SC (scenario review), RPD, REQ, AP, AR,
   SS, TT, ET, CR, VR, DD, GC, or !!.
 ---
 
 # RPD - Requirements, Planning, and Development Workflow
 
-**Version:** `3.15.0`
+**Version:** `3.16.0`
 **Repository:** https://github.com/yysun/rpd
 
 ## Principles
@@ -44,6 +44,7 @@ verification is low risk. File count, diff size, model identity, or touching a p
 does not escalate risk.
 
 - **EX:** explore only, even for an imperative prompt. Never prepend EX to another workflow.
+- **SC:** standalone scenario review, read-only by default. Never run automatically.
 - **Low risk:** implement, verify affected behavior, run CR, then stop without story artifacts.
 - **Non-low risk:** `REQ → AP → AR* → SS(+CR*) → TT → ET? → VR* → DD`; stop before GC.
 - **Explicit RPD:** the only unconditional full-process trigger; continue through GC.
@@ -156,10 +157,23 @@ facts change. Reuse existing documentation; omit code inventories and change his
   user decide whether to proceed. Only on request, carry agreed decisions, constraints and open
   questions into REQ, leaving discarded ideas behind.
 
+- **SC** — Review a feature, change, or user situation for overlooked scenarios. No story required.
+  Use the Review Contract's reviewer selection only. Brief an independent subagent with the user's
+  task and scope in a fresh context, withholding the primary agent's scenario list and conclusions.
+  The primary agent consolidates findings.
+  Walk through the user's task. Vary relevant starting conditions, interruptions, competing actions,
+  event order, recovery, and restart. What should continue, stop, or be preserved? For a reported
+  incident, look for related failures. Compare expected behavior with code, tests, and available
+  evidence. Distinguish inferred expectations from agreed requirements. Report missing, incorrect,
+  or unverified behavior by user impact, with evidence and recommended outcomes. State coverage
+  limits. Stop without edits or artifacts unless explicitly requested.
+
 - **REQ** — Create/update `.docs/reqs/{yyyy}/{mm}/{dd}/req-{name}.md`, then stop.
   Record the problem, outcome, verifiable checkbox acceptance criteria, constraints, non-goals, and blocking
   questions; specify outcomes rather than implementation steps. Name earlier requirements, plans, or
   living docs the story supersedes, and the living docs whose rules it changes.
+  Use SC's questions to discover where different user intentions call for different outcomes.
+  Record only scenarios that change acceptance criteria, constraints, or consequential decisions.
 
 - **AP** — Create/update `.docs/plans/{yyyy}/{mm}/{dd}/plan-{name}.md`; auto-run AR. Standalone AP stops there.
   Inspect first and keep the plan proportional to the work. Record outcomes, boundaries, consequential
@@ -168,7 +182,8 @@ facts change. Reuse existing documentation; omit code inventories and change his
   call out prerequisites when the reason for the order is unclear. Use a single phase when the tasks
   form one coherent group. Tasks name files, behavior, or commands and serve requirements or preserved
   contracts. Leave routine implementation choices to SS. Omit downstream review/delivery bookkeeping.
-  Apply AR's feasibility-probe rule.
+  Use SC's questions to plan checks for consequential variations. Specify how to trigger each
+  and observe the expected outcome. Apply AR's feasibility-probe rule.
   Include tasks updating the living docs whose rules change. Identify one-way changes: data migrations,
   persisted formats older versions cannot read, and breaking removals from a public contract.
   Create `.docs/tests/test-{name}.md` for executable user flows, observable public/external boundaries,
@@ -183,6 +198,9 @@ facts change. Reuse existing documentation; omit code inventories and change his
   an installed dependency already covers it; and whether removing or changing code beats adding it.
   Cut unnecessary implementation work while preserving safety, data protection, compatibility, and
   required verification.
+  Independently use SC's questions to find a plausible sequence where every criterion passes
+  but the user's task fails. Challenge defaults, interactions, and gaps in planned checks.
+  Raise concrete gaps under the Review Contract without expanding scope or adding a separate report.
   Review against the agreed outcome. A product or design decision the user stated or approved stays in
   the REQ, plan, and E2E spec unless the user explicitly approves that specific change or removal; AR
   may challenge it by stating what the alternative gains and what the user gives up, and may pass with

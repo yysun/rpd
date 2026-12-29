@@ -2,7 +2,7 @@
 name: rpd
 description: >
   Run or explain the RPD development workflow. Use for ordinary repository work and command-like
-  invocations of EX (explore any idea, including non-coding decisions), SC (scenario review), RPD, REQ, AP, AR,
+  invocations of EX (explore any idea, including non-coding decisions), SA (Scenario Analysis), RPD, REQ, AP, AR,
   SS, TT, ET, CR, VR, DD, GC, or !!.
 ---
 
@@ -46,7 +46,7 @@ verification is low risk. File count, diff size, model identity, or touching a p
 does not escalate risk.
 
 - **EX:** explore only, even for an imperative prompt. Never prepend EX to another workflow.
-- **SC:** standalone scenario review, read-only by default. Never run automatically.
+- **SA:** standalone Scenario Analysis, read-only by default. Never run automatically.
 - **Low risk:** implement, verify affected behavior, run CR, then stop without story artifacts.
 - **Non-low risk:** `REQ → AP → AR* → SS(+CR*) → TT → ET? → VR* → DD`; stop before GC.
 - **Explicit RPD:** the only unconditional full-process trigger; continue through GC.
@@ -159,7 +159,7 @@ facts change. Reuse existing documentation; omit code inventories and change his
   user decide whether to proceed. Only on request, carry agreed decisions, constraints and open
   questions into REQ, leaving discarded ideas behind.
 
-- **SC** — Review a feature, change, or user situation for overlooked scenarios. No story required.
+- **SA** — Analyze a feature, change, or user situation for overlooked scenarios. No story required.
   Use the Review Contract's reviewer selection only. Brief an independent subagent with the user's
   task and scope in a fresh context, withholding the primary agent's scenario list and conclusions.
   The primary agent consolidates findings.
@@ -175,7 +175,7 @@ facts change. Reuse existing documentation; omit code inventories and change his
   Record the problem, outcome, verifiable checkbox acceptance criteria, constraints, non-goals, and blocking
   questions; specify outcomes rather than implementation steps. Name earlier requirements, plans, or
   living docs the story supersedes, and the living docs whose rules it changes.
-  Use SC's questions to discover where different user intentions call for different outcomes.
+  Use SA's questions to discover where different user intentions call for different outcomes.
   Record only scenarios that change acceptance criteria, constraints, or consequential decisions.
 
 - **AP** — Create/update `.docs/plans/{yyyy}/{mm}/{dd}/plan-{name}.md`; auto-run AR. Standalone AP stops there.
@@ -185,7 +185,7 @@ facts change. Reuse existing documentation; omit code inventories and change his
   call out prerequisites when the reason for the order is unclear. Use a single phase when the tasks
   form one coherent group. Tasks name files, behavior, or commands and serve requirements or preserved
   contracts. Leave routine implementation choices to SS. Omit downstream review/delivery bookkeeping.
-  Use SC's questions to plan checks for consequential variations. Specify how to trigger each
+  Use SA's questions to plan checks for consequential variations. Specify how to trigger each
   and observe the expected outcome. Apply AR's feasibility-probe rule.
   Include tasks updating the living docs whose rules change. Identify one-way changes: data migrations,
   persisted formats older versions cannot read, and breaking removals from a public contract.
@@ -201,7 +201,7 @@ facts change. Reuse existing documentation; omit code inventories and change his
   an installed dependency already covers it; and whether removing or changing code beats adding it.
   Cut unnecessary implementation work while preserving safety, data protection, compatibility, and
   required verification.
-  Independently use SC's questions to find a plausible sequence where every criterion passes
+  Independently use SA's questions to find a plausible sequence where every criterion passes
   but the user's task fails. Challenge defaults and interactions. Would the planned
   checks catch that failure?
   Raise concrete gaps under the Review Contract without expanding scope or adding a separate report.

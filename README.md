@@ -170,7 +170,7 @@ The **current story** — what `!!`, `VR`, and mid-sequence `RPD` operate on —
 | Command | Purpose |
 |---------|----------|
 | `EX` | Explore an idea through individual challenge questions and deep research before comparing options |
-| `SC` | Review a feature or incident for missed scenarios, e.g. `SC iPhone auto-connection`. Standalone and read-only by default. No story required. |
+| `SA` | Scenario Analysis finds gaps in how a feature handles real situations, e.g. `SA iPhone auto-connection`. Standalone and read-only by default. No story required. |
 | `REQ` | Document requirements |
 | `AP` | Create architecture plan and needed E2E specs; then trigger the required AR gate |
 | `AR` | Review architecture and fix blocking requirement, plan, or E2E spec flaws before implementation |

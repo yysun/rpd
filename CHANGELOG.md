@@ -12,13 +12,13 @@ The version of record is the `**Version:**` line at the top of `skills/rpd/SKILL
 
 ### Added
 
-- `SC` reviews existing features, changes, or reported incidents for missed scenarios.
+- `SA` (Scenario Analysis) examines existing features, changes, or reported incidents for missed scenarios.
   It runs independently of the full workflow, defaults to read-only, and uses an
   independent reviewer for non-low-risk work when available.
 
 ### Changed
 
-- `REQ`, `AP`, and `AR` reuse SC’s questions to identify expected behavior, plan checks,
+- `REQ`, `AP`, and `AR` reuse SA’s questions to identify expected behavior, plan checks,
   and challenge coverage without adding a stage or document.
 - `REQ` and `AR` challenge unnecessary scope. `AR` checks whether planned tests would catch
   realistic failures. `VR` marks claims incomplete when the evidence cannot establish them.

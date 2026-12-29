@@ -88,8 +88,8 @@ REQ Implement JWT authentication
 
 Follow with `AP` to create the architecture plan and needed E2E specs, `AR` to review and fix blocking
 requirement, plan, or E2E spec flaws, `SS` to implement step-by-step, `TT` to run unit and integration
-tests and fix failures, `CR` to review code, `ET` to execute and fix applicable story E2E scenarios,
-`VR` to verify requirement completion, `DD` to document completed work, and `GC` to commit.
+tests and fix failures, `CR` to review code and fix blocking findings, `ET` to run story E2E tests and fix
+failures, `VR` to verify completion, `DD` to document completed work, and `GC` to commit.
 
 Typical sequence: `REQ → AP → AR* → SS(+CR*) → TT → ET? → VR* → DD → GC`
 
@@ -120,9 +120,9 @@ You do not need a workflow command for every request:
 
 - Explanation, diagnosis, review, requirements, and planning requests stay read-only.
 - A clear request to implement or fix something authorizes implementation without a special command.
-- Clear, localized, reversible work with straightforward verification takes the direct path: implement,
-  verify, and stop after CR. A narrow protected-surface edit does not escalate merely because of its
-  location.
+- Clear, localized, reversible work with straightforward verification stops after implementation,
+  verification, and CR. Existing focused tests, including E2E, can run without a story spec.
+  A narrow protected-surface edit does not escalate merely because of its location.
 - Material protected-boundary changes, coordinated cross-component design, difficult rollback,
   significant blast radius, or consequential uncertainty remaining after focused inspection take the
   planned path through DD. Explicit `RPD` is the only unconditional full-process trigger and continues
@@ -163,7 +163,9 @@ REQ, AP, and DD keep the date from when the doc was first created; later updates
 
 DD creates `.docs/README.md` when a completed story adds the project's first living doc. The index maps each project area to its current living doc. DD updates it as stories add or supersede living docs or change their status. Projects that already have living docs can create the index manually. The skill's Docs Index section defines its shape.
 
-The **current story** — what `!!`, `VR`, and mid-sequence `RPD` operate on — is the story you name, otherwise the one already worked on in the session, otherwise the REQ doc with the most recent creation or substantive content change. Checkbox-only edits, such as `VR` acceptance updates, do not make an older story current, and the skill asks when two stories are equally plausible.
+For `!!`, `VR`, and mid-sequence `RPD`, the **current story** is the one you name or the one active
+in this session. RPD uses the latest substantive REQ change only if it fits the task and workspace.
+It ignores checkbox-only edits and asks when multiple stories remain plausible.
 
 ## Commands Reference
 
@@ -177,8 +179,8 @@ The **current story** — what `!!`, `VR`, and mid-sequence `RPD` operate on —
 | `SS` | Implement the plan and save local milestone commits |
 | `TT` | Run unit and integration tests and fix failures |
 | `ET` | Run E2E tests and fix failures |
-| `CR` | Code review |
-| `VR` | Verify the requirement is fully implemented in code and docs; if not, refine AP, run SS, CR, TT, ET when applicable, update docs, then verify again |
+| `CR` | Review code and fix blocking findings, even when invoked alone. For a read-only review, ask in plain language. |
+| `VR` | Verify each requirement. Rework implementation gaps. If evidence is unavailable, report the gap and resume verification when possible. |
 | `DD` | Document completed work and preserve the complete final VR result |
 | `GC` | Finalize delivery and commit remaining story changes |
 | `!!` | Reconcile the current story, restart through verified DD, and stop before GC |
@@ -197,7 +199,8 @@ later contributor can see what was actually established.
 
 Reviews follow the story base and relevant inputs rather than freezing the entire repository.
 Unrelated work and commits preserving reviewed inputs and scope leave existing conclusions valid.
-Material input changes need affected-area reassessment; expanded scope, protected-boundary changes,
+After a fix, including during ET, rerun affected checks and widen coverage if the impact is unclear.
+Material input changes need affected-area reassessment. Expanded scope, protected-boundary changes,
 uncertain reach, or a different reviewer require full review. Reviewers remain read-only.
 
 The skill is the single source for [authorization and risk routing](skills/rpd/SKILL.md#intent-and-routing),

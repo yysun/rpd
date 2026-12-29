@@ -58,9 +58,10 @@ For bugs, reproduce or localize the failure, fix its cause, and verify regressio
 
 ## Conventions
 
-- Use one unique kebab-case `{name}` per story; derive and announce it unless ambiguous. Resolve the
-  current story from the user's selection, this session, then the most recently substantively changed
-  REQ; checkbox-only edits do not change recency. Update existing documents in place.
+- Use one unique kebab-case `{name}` per story. Derive and announce it unless ambiguous. Update in place.
+  Prefer the user's selection, then the current session. Fall back to the most recently changed REQ
+  only if the task and workspace support it. Ignore checkbox-only edits. Ask if multiple stories
+  remain plausible.
 - Living docs describe current behavior and stay current: top-level `.docs/*.md` by default, plus
   anything the Docs Index or project instructions list. A story's REQ, AP, E2E spec, done note, and
   any project reports are story records: later stories change them only with a one-line superseded
@@ -70,8 +71,11 @@ For bugs, reproduce or localize the failure, fix its cause, and verify regressio
 - `*` repeats until pass or blocked; `?` runs only with a matching E2E spec. Stop stalled loops and
   report failures outside the current task's scope.
 - Discover verification commands from scripts, manifests, CI, and docs. Full unit/integration suites
-  belong to TT; E2E execution belongs to ET. RPD maintainer scenarios run only when explicitly planned
-  and never substitute for the current story's TT/ET.
+  belong to TT and story E2E scenarios to ET. Low-risk work may run existing focused tests at any
+  level, including E2E, without a story spec. RPD maintainer scenarios run only when explicitly
+  planned and never substitute for the current story's TT/ET.
+- After material changes, including fixes during ET, rerun checks whose results may no longer hold.
+  Reuse unaffected results and broaden coverage when the impact is unclear.
 - Commits include only intended story changes and preserve unrelated staged/unstaged work. They do
   not authorize automatic push or history rewriting.
 
@@ -263,7 +267,9 @@ facts change. Reuse existing documentation; omit code inventories and change his
   failed? Mark unsupported claims incomplete.
   Pass only with every criterion evidenced and every AP task complete; DD is not a prerequisite.
   Report `VR passed: all acceptance criteria complete` or `VR incomplete: <missing work>`.
-  When incomplete, update story artifacts, run `SS → CR* → TT → ET?`, and rerun VR.
+  For implementation gaps, update story artifacts, run `SS → CR* → TT → ET?`, and rerun VR.
+  For evidence gaps, run missing checks. If required evidence is unavailable, report what blocks
+  verification, keep the claim incomplete, and resume verification when possible.
 
 - **ET** — Execute the named E2E file or current story's matching spec. If absent, ask for its path;
   do not create one. Stop at the first failure when possible, record expected/observed behavior,

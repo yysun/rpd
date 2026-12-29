@@ -29,7 +29,7 @@ assert len(versions) == 1, 'Expected one skill version'
 assert re.findall(version_pattern, readme, re.M) == versions, 'README version differs'
 assert re.findall(r'^## \[([^]]+)\]', changelog, re.M)[0] == versions[0], 'Changelog version differs'
 
-expected_commands = {'EX', 'REQ', 'AP', 'AR', 'SS', 'TT', 'ET', 'CR', 'VR', 'DD', 'GC', '!!', 'RPD'}
+expected_commands = {'EX', 'SA', 'REQ', 'AP', 'AR', 'SS', 'TT', 'ET', 'CR', 'VR', 'DD', 'GC', '!!', 'RPD'}
 commands = re.findall(r'^- \*\*([A-Z!]+)\*\*', skill, re.M)
 assert len(commands) == len(expected_commands) and set(commands) == expected_commands, commands
 

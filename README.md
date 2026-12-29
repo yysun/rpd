@@ -1,9 +1,10 @@
 # RPD - Requirements, Planning, and Development Workflow
 
 An AI agent skill that provides a structured workflow for requirements, planning, architecture review, implementation, verification, review, documentation, E2E execution, and commit. Works with Claude Code, Cursor, Copilot, Codex, Windsurf, Cline, Aider, and other AI coding tools.
-![Diagram of RPD routing a request by risk: a direct path that implements, tests, and stops after code review, and a planned path that runs REQ, AP, AR, SS with code review, TT, ET, VR, and DD; below them the full RPD sequence through GC, and the `!!` restart path that stops at DD without GC.](rpd-loop.png)
 
-RPD gives you 13 workflow commands you can use in conversation.
+![Direct needs no command. The coding agent uses its native capabilities to implement, test and review low-risk changes. Full (RPD) runs REQ → AP → AR → SS with CR → TT → optional ET → VR → DD → GC. AR, CR and VR loop as needed. Steer (!!) requires an existing RPD story, however it started. It updates the story, restarts at AR and stops after DD. Standalone tools EX and SA explore ideas and find missed scenarios. Automatic planned work stops at DD. Reuse valid test results. ET requires a matching spec.](rpd-loop.png)
+
+RPD gives you [14 workflow commands](#commands-reference) you can use in conversation.
 
 **Version:** `3.16.0`
 

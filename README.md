@@ -2,7 +2,7 @@
 
 An AI agent skill that provides a structured workflow for requirements, planning, architecture review, implementation, verification, review, documentation, E2E execution, and commit. Works with Claude Code, Cursor, Copilot, Codex, Windsurf, Cline, Aider, and other AI coding tools.
 
-![Direct needs no command. The coding agent uses its native capabilities to implement, test and review low-risk changes. Full (RPD) runs REQ → AP → AR → SS with CR → TT → optional ET → VR → DD → GC. AR, CR and VR loop as needed. Steer (!!) requires an existing RPD story, however it started. It updates the story, restarts at AR and stops after DD. Standalone tools EX and SA explore ideas and find missed scenarios. Automatic planned work stops at DD. Reuse valid test results. ET requires a matching spec.](rpd-loop.png)
+![Direct needs no command. The coding agent uses its native capabilities to implement, test and review low-risk changes. Full (RPD) runs REQ → AP → AR → SS → CR → TT → optional ET → VR → DD → GC. The top arrows return AR → AP for plan revisions and CR → SS for code fixes. The bottom “Fix and verify” arrow returns VR → SS for implementation gaps. Steer (!!) requires an existing RPD story, however it started. It updates the story, restarts at AR and stops after DD. Standalone tools EX and SA explore ideas and find missed scenarios. Reuse valid test results. ET requires a matching spec.](rpd-loop.png)
 
 RPD gives you [14 workflow commands](#commands-reference) you can use in conversation.
 

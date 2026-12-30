@@ -8,6 +8,13 @@ owner-directed compatibility exceptions for workflow-contract corrections.
 
 The version of record is the `**Version:**` line at the top of `skills/rpd/SKILL.md`.
 
+## [3.17.2] - 2026-12-30
+
+### Changed
+
+- SS favors existing patterns and limits edits to the requested outcome and necessary safeguards.
+  CR checks whether the change introduces unnecessary code, abstractions, states or dependencies.
+
 ## [3.17.1] - 2026-12-30
 
 ### Fixed

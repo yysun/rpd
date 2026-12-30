@@ -6,7 +6,7 @@ An AI agent skill that provides a structured workflow for requirements, planning
 
 RPD gives you [14 workflow commands](#commands-reference) you can use in conversation.
 
-**Version:** `3.17.1`
+**Version:** `3.17.2`
 
 The installable [skills/rpd/SKILL.md](skills/rpd/SKILL.md) is the normative workflow contract. This
 README explains why RPD exists and how to use it.

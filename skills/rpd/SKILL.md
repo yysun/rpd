@@ -8,7 +8,7 @@ description: >
 
 # RPD - Requirements, Planning, and Development Workflow
 
-**Version:** `3.17.1`
+**Version:** `3.17.2`
 **Repository:** https://github.com/yysun/rpd
 
 ## Principles
@@ -250,6 +250,8 @@ facts change. Reuse existing documentation; omit code inventories and change his
 - **SS** — Implement the current plan; without an AR pass since its latest material change, enter
   planned routing. In explicit RPD, wait for the post-AR SA pass as well.
   Read story artifacts and execute the approved tasks in order without adjacent improvements.
+  Prefer existing patterns and direct solutions. Avoid abstractions for hypothetical reuse.
+  Every changed line should serve the requested outcome or a necessary safeguard.
   When implementation departs from the plan, update the plan with the reason
   before continuing, not after the code. Check off tasks only when repository/command evidence proves
   their outcomes; TT/ET close their own tasks.
@@ -280,6 +282,8 @@ facts change. Reuse existing documentation; omit code inventories and change his
   maintainability, security, migrations, compatibility, coverage, and stale docs, including living docs
   that contradict the change. Block deleted or rewritten tests whose guarantees have no passing
   replacement unless the intended behavior change comes from the user's request or approval.
+  Could the same outcome be achieved with less code, fewer abstractions, fewer states or fewer
+  dependencies? Identify unnecessary complexity introduced by this change.
   In explicit RPD, apply SA within this same CR review. Trace the agreed scenarios through the
   implementation and tests. Look for new failures caused by interactions, interruptions or recovery.
   Report the sequence and evidence in CR without another reviewer or SA verdict. Route requirements

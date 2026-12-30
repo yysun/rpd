@@ -8,6 +8,13 @@ owner-directed compatibility exceptions for workflow-contract corrections.
 
 The version of record is the `**Version:**` line at the top of `skills/rpd/SKILL.md`.
 
+## [3.17.1] - 2026-12-30
+
+### Fixed
+
+- `!!` now announces a unique inferred match, offers candidates when several stories fit, and
+  asks which existing story to use when none fit. It waits for a clear target before editing.
+
 ## [3.17.0] - 2026-12-30
 
 ### Changed

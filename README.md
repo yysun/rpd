@@ -6,7 +6,7 @@ An AI agent skill that provides a structured workflow for requirements, planning
 
 RPD gives you [14 workflow commands](#commands-reference) you can use in conversation.
 
-**Version:** `3.17.0`
+**Version:** `3.17.1`
 
 The installable [skills/rpd/SKILL.md](skills/rpd/SKILL.md) is the normative workflow contract. This
 README explains why RPD exists and how to use it.
@@ -164,12 +164,17 @@ Use `!!` when a requirement changes after a story already exists:
 !! SSO is enterprise-only; remove the fallback login flow
 ```
 
+`!!` uses the story you name and asks if it cannot resolve that name. Without a name, it uses the
+clearly active story in this session. Otherwise, it compares your correction with existing stories.
+It announces a single match and proceeds, offers the closest candidates when several fit, or asks
+which existing story you mean when none fit. Recency alone never decides. `!!` creates no story
+and makes no edits until the target is clear.
+
 The command reconciles the latest correction across the current story's REQ, AP, and E2E spec. It removes contradictions, reopens acceptance criteria and plan tasks whose evidence is stale, invalidates the previous AR pass, and then runs `AR* → SS(+CR*) → TT → ET? → VR* → DD`.
 
 `!!` is approval to continue through implementation and documented completion after AR passes,
 including SS milestone commits. It does not run final GC; invoke GC separately to finalize delivery.
-It also stops when no current story can be identified, when the target story is ambiguous, or for
-the same blockers, destructive actions, external writes, and unapproved one-way changes that pause RPD.
+The same blockers, destructive actions, external writes, and unapproved one-way changes pause `!!` and RPD.
 
 
 ## Artifact paths used by the RPD workflow
@@ -189,7 +194,7 @@ REQ, AP, and DD keep the date from when the doc was first created; later updates
 
 DD creates `.docs/README.md` when completed work adds the project's first living doc. The index maps each project area to its current living doc. DD updates it when living docs are added, superseded or change status. Projects that already have living docs can create the index manually. The skill's Docs Index section defines its shape.
 
-For `!!`, `VR`, and mid-sequence `RPD`, the **current story** is the one you name or the one active
+For `VR` and mid-sequence `RPD`, the **current story** is the one you name or the one active
 in this session. RPD uses the latest substantive REQ change only if it fits the task and workspace.
 It ignores checkbox-only edits and asks when multiple stories remain plausible.
 

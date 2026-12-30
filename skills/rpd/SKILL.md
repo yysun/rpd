@@ -8,7 +8,7 @@ description: >
 
 # RPD - Requirements, Planning, and Development Workflow
 
-**Version:** `3.17.0`
+**Version:** `3.17.1`
 **Repository:** https://github.com/yysun/rpd
 
 ## Principles
@@ -67,7 +67,8 @@ For bugs, reproduce or localize the failure, fix its cause, and verify regressio
 ## Conventions
 
 - Use one unique kebab-case `{name}` per story. Derive and announce it unless ambiguous. Update in place.
-  Prefer the user's selection, then the current session. Fall back to the most recently changed REQ
+  For `!!`, follow its story selection rules below. Otherwise prefer the user's selection,
+  then the current session. Fall back to the most recently changed REQ
   only if the task and workspace support it. Ignore checkbox-only edits. Ask if multiple stories
   remain plausible.
 - Living docs describe current behavior and stay current: top-level `.docs/*.md` by default, plus
@@ -322,7 +323,18 @@ facts change. Reuse existing documentation; omit code inventories and change his
   commits and report the hashes; if nothing remains, report existing commits without an empty commit.
   Stop on ambiguous unrelated changes. GC does not trigger CR.
 
-- **!!** — Resolve the current story or stop on absence/ambiguity. Reconcile the correction across
+- **!!** — Resolve an existing story before making any edits. Never create a story or select by
+  recency alone.
+  1. Use the story the user names. If the name is ambiguous, list the closest candidates and ask
+     the user to choose. If it cannot be found, ask which existing story they meant.
+  2. If none was named, use the clearly active story in this session.
+  3. Otherwise compare the correction with existing stories and workspace evidence. If exactly one
+     story fits, announce it and proceed.
+  4. If several fit, list the closest candidates and ask the user to choose.
+  5. If none fit, ask which existing story the correction belongs to.
+
+  When clarification is needed, ask one focused question and wait for the answer.
+  Once resolved, reconcile the correction across
   REQ, AP, and E2E spec; reopen stale criteria/tasks, including affected living-doc tasks, reapply AP's E2E decision, and invalidate AR.
   Reconciliation is documentation-only. Run `AR* → SS(+CR*) → TT → ET? → VR* → DD`; stop before GC.
 

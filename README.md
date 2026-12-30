@@ -2,11 +2,11 @@
 
 An AI agent skill that provides a structured workflow for requirements, planning, architecture review, implementation, verification, review, documentation, E2E execution, and commit. Works with Claude Code, Cursor, Copilot, Codex, Windsurf, Cline, Aider, and other AI coding tools.
 
-![Direct needs no command. The coding agent uses its native capabilities to implement, test and review low-risk changes. Full (RPD) runs REQ → AP → AR → SS → CR → TT → optional ET → VR → DD → GC. AR returns to REQ for requirements or AP for plans and E2E specs. CR returns to SS for code fixes. The bottom “Fix and verify” arrow returns VR → SS for implementation gaps. Steer (!!) requires an existing RPD story, however it started. It updates the story, restarts at AR and stops after DD. Standalone tools EX and SA explore ideas and find missed scenarios. Reuse valid test results. ET requires a matching spec.](rpd-loop.png)
+![Direct uses the agent’s native workflow. No command needed. We recommend SA for the agent’s plan and CR for its implementation. Full RPD runs REQ → AP → AR → independent SA → SS → CR with scenario checks → TT → optional ET → VR → DD → GC. Steer restarts an existing story at AR and stops after DD. AR and SA return gaps to REQ or AP. CR and VR return fixes to SS. Standalone examples include EX, SA, CR, REQ, TT and DD.](rpd-loop.png)
 
 RPD gives you [14 workflow commands](#commands-reference) you can use in conversation.
 
-**Version:** `3.16.0`
+**Version:** `3.17.0`
 
 The installable [skills/rpd/SKILL.md](skills/rpd/SKILL.md) is the normative workflow contract. This
 README explains why RPD exists and how to use it.
@@ -69,13 +69,27 @@ reports what is unverified and leaves the decision to you.
 RPD Implement JWT authentication
 ```
 
-Sequence: `REQ → AP → AR* → SS(+CR*) → TT → ET? → VR* → DD → GC`
+Sequence: `REQ → AP → AR* → SA → SS(+CR*) → TT → ET? → VR* → DD → GC`
 
 `*` means the review or completion stage loops until no major issues remain. `?` means the stage runs only when the current story has a matching E2E test spec.
 
 `AP` creates or updates the E2E spec when needed. Blocking findings in `AR` return to `REQ` for
-requirements or `AP` for plans and E2E specs. `SS` requires an explicit `AR` pass. In planned work,
-`CR` returns implementation fixes to `SS` for correction and verification before review repeats.
+requirements or `AP` for plans and E2E specs.
+
+Only explicit `RPD` adds these two scenario checks.
+
+- **After AR**, a fresh independent reviewer looks for a user task that could fail even if every
+  planned check passes. Missing outcomes go to REQ and missing checks to AP. Repeat AR and SA
+  after material revisions. Implementation waits for both passes, even on small changes.
+  If no independent reviewer is available, RPD reports the blocker and records it in DD.
+- **During CR**, the code reviewer traces scenarios through the implementation and tests, including
+  interruptions and recovery. Code fixes return to SS. This adds no separate review or SA document.
+
+Both checks and standalone `SA` rank findings by user impact and likelihood. SA follows the
+project’s priority conventions or explains the order in plain language. The review rules
+determine which findings block progress. In Full RPD, the agent fixes violations of agreed
+requirements, asks for unresolved product decisions with a recommendation and trade-off,
+and reports optional improvements for later. Standalone SA only recommends actions by default.
 
 Create E2E specs for executable user flows, observable public or external boundaries, and
 regression-prone critical paths. Skip them for pure internals without such a surface unless requested.
@@ -135,6 +149,9 @@ You do not need a workflow command for every request:
 - Explicit commands select their named stage; the installable skill defines the exact authorization
   and risk rules.
 
+For Direct work, ask for `SA` to spot missed scenarios in the agent’s own plan before coding.
+This is optional. Direct already runs `CR` on the implementation after verification.
+
 After a Direct fix, ask for `DD` to save a completion note and update affected living docs.
 For example, `DD Document the reconnect fix` records the outcome, decisions, checks and limits
 without creating a story or running VR.
@@ -181,7 +198,7 @@ It ignores checkbox-only edits and asks when multiple stories remain plausible.
 | Command | Purpose |
 |---------|----------|
 | `EX` | Explore an idea through individual challenge questions and deep research before comparing options |
-| `SA` | Scenario Analysis finds gaps in how a feature handles real situations, e.g. `SA iPhone auto-connection`. Standalone and read-only by default. No story required. |
+| `SA` | Scenario Analysis finds gaps in how a feature handles real situations, e.g. `SA iPhone auto-connection`. Read-only by default. Also runs after AR in Full RPD. |
 | `REQ` | Document requirements |
 | `AP` | Create architecture plan and needed E2E specs; then trigger the required AR gate |
 | `AR` | Review architecture and fix blocking requirement, plan, or E2E spec flaws before implementation |
@@ -193,7 +210,7 @@ It ignores checkbox-only edits and asks when multiple stories remain plausible.
 | `DD` | Record planned work, including blockers and pending verification, or completed Direct work on request |
 | `GC` | Finalize delivery and commit remaining story changes |
 | `!!` | Reconcile the current story, restart through verified DD, and stop before GC |
-| `RPD` | Full end-to-end flow with AR, CR, and VR loops |
+| `RPD` | Full flow with independent SA after AR and scenario checks inside CR |
 
 ## Working context and verification
 

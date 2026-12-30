@@ -41,12 +41,17 @@ for path in (
 ):
     assert f'`{path}`' in skill, f'Missing artifact path: {path}'
 
+full = 'REQ → AP → AR* → SA → SS(+CR*) → TT → ET? → VR* → DD → GC'
+assert full in skill.split('- **RPD**')[1] and full in readme, 'Full RPD sequence differs'
+
 protocol = (
     'STAGE risk: low|non-low — <reason>',
     'STAGE review round: <n>; reviewer: <new|reused|not applicable>',
     'AR passed: no blocking architecture flaws',
     'AR fixed: <summary>; rerun result passed',
     'AR blocked: <reason>',
+    'SA passed: no blocking scenario gaps',
+    'SA blocked: <reason>',
     'CR passed: no major findings',
     'CR fixed: <summary>; rerun result passed',
     'CR blocked: <reason>',

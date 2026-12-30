@@ -8,7 +8,7 @@ description: >
 
 # RPD - Requirements, Planning, and Development Workflow
 
-**Version:** `3.16.0`
+**Version:** `3.17.0`
 **Repository:** https://github.com/yysun/rpd
 
 ## Principles
@@ -52,7 +52,7 @@ verification is low risk. File count, diff size, model identity, or touching a p
 does not escalate risk.
 
 - **EX:** explore only, even for an imperative prompt. Never prepend EX to another workflow.
-- **SA:** standalone Scenario Analysis, read-only by default. Never run automatically.
+- **SA:** read-only by default. Only explicit RPD runs SA automatically.
 - **Low risk:** implement, verify affected behavior, run CR, then stop without story artifacts.
 - **Non-low risk:** `REQ → AP → AR* → SS(+CR*) → TT → ET? → VR* → DD`; stop before GC.
 - **Explicit RPD:** the only unconditional full-process trigger; continue through GC.
@@ -172,15 +172,28 @@ facts change. Reuse existing documentation; omit code inventories and change his
   questions into REQ, leaving discarded ideas behind.
 
 - **SA** — Analyze a feature, change, or user situation for overlooked scenarios. No story required.
-  Use the Review Contract's reviewer selection only. Brief an independent subagent with the user's
-  task and scope in a fresh context, withholding the primary agent's scenario list and conclusions.
+  For standalone SA, follow the Review Contract only for reviewer selection. Brief any independent
+  reviewer with the user’s task and scope in a fresh context, withholding the primary agent's scenario list and conclusions.
   The primary agent consolidates findings.
   Walk through the user's task. Vary relevant starting conditions, interruptions, competing actions,
   event order, recovery, and restart. What should continue, stop, or be preserved? For a reported
   incident, look for related failures. Compare expected behavior with code, tests, and available
-  evidence. Distinguish inferred expectations from agreed requirements. Report missing, incorrect,
-  or unverified behavior by user impact, with evidence and recommended outcomes. State coverage
-  limits. Stop without edits or artifacts unless explicitly requested.
+  evidence. Distinguish inferred expectations from agreed requirements.
+  Before recommending a fix, ask “Are we overcomplicating this?” Would a simpler default,
+  removing a choice, or changing existing behavior cover the scenario while preserving agreed
+  outcomes and constraints? Recommend the simplest sufficient solution.
+  Report missing, incorrect, or unverified behavior with evidence and recommended outcomes.
+  In standalone SA, after AR and within CR, rank findings by user impact and likelihood using
+  the project’s priority conventions.
+  If none exist, list the highest priority first and briefly explain the ranking without inventing
+  a scale. Priority alone does not determine whether a finding blocks review. State coverage limits.
+  Standalone SA recommends actions and stops without edits or artifacts unless explicitly requested.
+  In Full RPD, the primary agent handles SA findings after AR and within CR as follows:
+  - For an agreed requirement violation, automatically correct and verify it through the responsible
+    stage, subject to existing authorization and review rules.
+  - For an unresolved product decision needed to proceed, ask one focused question with a
+    recommendation and its trade-off. Continue independent work.
+  - Report optional improvements and defer them by default.
 
 - **REQ** — Create/update `.docs/reqs/{yyyy}/{mm}/{dd}/req-{name}.md`, then stop.
   What can be left out without sacrificing the user's goal or agreed commitments?
@@ -204,7 +217,7 @@ facts change. Reuse existing documentation; omit code inventories and change his
   Create `.docs/tests/test-{name}.md` for executable user flows, observable public/external boundaries,
   or regression-prone critical paths; skip pure internals without such a surface. Scenarios need
   initial conditions, actions, and observable outcomes. AP executes no tests and edits no source;
-  implementation requires AR to pass.
+  implementation requires AR to pass and, in explicit RPD, SA to pass.
 
 - **AR** — Review REQ, AP, and any E2E spec for testability, simplicity, architecture, boundaries,
   dependencies, phase and task order, edge cases, compatibility/rollback, one-way changes, executable
@@ -234,8 +247,9 @@ facts change. Reuse existing documentation; omit code inventories and change his
   `AR blocked: <reason>`. A block stops implementation.
 
 - **SS** — Implement the current plan; without an AR pass since its latest material change, enter
-  planned routing. Read story artifacts, execute the approved implementation tasks in order without
-  adjacent improvements. When implementation departs from the plan, update the plan with the reason
+  planned routing. In explicit RPD, wait for the post-AR SA pass as well.
+  Read story artifacts and execute the approved tasks in order without adjacent improvements.
+  When implementation departs from the plan, update the plan with the reason
   before continuing, not after the code. Check off tasks only when repository/command evidence proves
   their outcomes; TT/ET close their own tasks.
   Before editing a one-way change the user has not explicitly requested or approved as that specific
@@ -265,6 +279,10 @@ facts change. Reuse existing documentation; omit code inventories and change his
   maintainability, security, migrations, compatibility, coverage, and stale docs, including living docs
   that contradict the change. Block deleted or rewritten tests whose guarantees have no passing
   replacement unless the intended behavior change comes from the user's request or approval.
+  In explicit RPD, apply SA within this same CR review. Trace the agreed scenarios through the
+  implementation and tests. Look for new failures caused by interactions, interruptions or recovery.
+  Report the sequence and evidence in CR without another reviewer or SA verdict. Route requirements
+  and coverage gaps back through REQ or AP and the affected gates.
   In planned workflows, return blocking implementation fixes to SS. Apply SS safeguards, verify
   the fix, and rerun CR. Direct and standalone CR fix and verify in place before repeating CR.
   Report `CR passed: no major findings`, `CR fixed: <summary>; rerun result passed`, or
@@ -308,7 +326,19 @@ facts change. Reuse existing documentation; omit code inventories and change his
   REQ, AP, and E2E spec; reopen stale criteria/tasks, including affected living-doc tasks, reapply AP's E2E decision, and invalidate AR.
   Reconciliation is documentation-only. Run `AR* → SS(+CR*) → TT → ET? → VR* → DD`; stop before GC.
 
-- **RPD** — Run `REQ → AP → AR* → SS(+CR*) → TT → ET? → VR* → DD → GC` without inter-stage approval.
+- **RPD** — Run `REQ → AP → AR* → SA → SS(+CR*) → TT → ET? → VR* → DD → GC` without inter-stage approval.
+  After AR passes, require independent SA even for low-risk work. Use a fresh read-only subagent
+  distinct from the author and AR reviewer. Give it the user task, scope, REQ, plan, any E2E spec
+  and relevant existing behavior. Withhold prior review conclusions and separately proposed scenarios.
+  Ask which realistic user sequence could defeat the agreed outcome despite passing the planned checks.
+  Apply the Review Contract with this reviewer rule. If independence is unavailable,
+  report `SA blocked: <reason>` instead of substituting self-review.
+  Return material omissions to REQ for outcomes or AP for plans and tests. Preserve agreed decisions
+  and record corrections in existing artifacts only. After material changes to
+  requirements, plan or E2E spec, rerun AR then independent SA before dependent SS work. Report
+  `SA passed: no blocking scenario gaps` or `SA blocked: <reason>` with evidence and coverage limits.
+  On resume, require current AR and subsequent independent SA before continuing implementation or
+  accepting it. Reuse CR only if it covered implemented scenarios. Code-only fixes retain valid SA.
   Once VR passes, complete DD and then GC before reporting the story complete. Report the final local
   delivery commit hash or, if GC finds nothing left to commit, the existing story commit hashes.
   Treat SS milestone commits as progress and continue through the remaining stages.

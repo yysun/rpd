@@ -8,6 +8,17 @@ owner-directed compatibility exceptions for workflow-contract corrections.
 
 The version of record is the `**Version:**` line at the top of `skills/rpd/SKILL.md`.
 
+## [3.17.0] - 2026-12-30
+
+### Changed
+
+- Explicit RPD requires independent Scenario Analysis after AR and before SS. CR checks the
+  implemented scenarios in the same review. Other routes keep their existing sequences.
+- SA ranks findings by user impact and likelihood using project priorities when available.
+  Otherwise it explains the ranking without imposing a scale. In Full RPD, the agent fixes
+  agreed requirement violations, asks about unresolved product decisions and defers optional improvements.
+  Before recommending a fix, SA checks whether a simpler solution preserves agreed outcomes and constraints.
+
 ## [3.16.0] - 2026-12-29
 
 ### Added
